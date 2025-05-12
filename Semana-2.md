@@ -117,7 +117,7 @@ MERGE(A, p, q, r)
         A[k] = R[j]
         j = j + 1
         k = k + 1
-
+```
 
 ## ¿Qué hace este algoritmo?
 
