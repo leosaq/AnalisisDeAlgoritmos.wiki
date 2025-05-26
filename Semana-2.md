@@ -75,48 +75,72 @@ La inducción matemática es una forma ordenada y efectiva de demostrar fórmula
 
 ---
 
-# Algoritmo de Fusión (Merge)
+# Taller Algoritmo de Fusión (Merge)
 
-```cpp
-MERGE(A, p, q, r)
-    n_L = q - p + 1         // cantidad de elementos en la primera mitad (izquierda)
-    n_R = r - q             // cantidad de elementos en la segunda mitad (derecha)
+```java
+public class CodigoMerge {
 
-    let L[0..n_L - 1] y R[0..n_R - 1]  // crear dos arreglos temporales: L para izquierda, R para derecha
+    public static void merge(int[] A, int p, int q, int r) {
+        int nL = q - p + 1;
+        int nR = r - q;
 
-    // Copiar los elementos de la primera mitad (A[p a q]) en el arreglo L
-    for i = 0 to n_L - 1
-        L[i] = A[p + i]
+        int[] L = new int[nL];
+        int[] R = new int[nR];
 
-    // Copiar los elementos de la segunda mitad (A[q+1 a r]) en el arreglo R
-    for j = 0 to n_R - 1
-        R[j] = A[q + 1 + j]
+        // Copiar los datos a los arreglos temporales
+        for (int i = 0; i < nL; i++) {
+            L[i] = A[p + i];
+        }
 
-    i = 0      // posición actual en L
-    j = 0      // posición actual en R
-    k = p      // posición actual en el arreglo original A para sobrescribir
+        for (int j = 0; j < nR; j++) {
+            R[j] = A[q + 1 + j];
+        }
 
-    // Mientras haya elementos sin comparar en L y R
-    while i < n_L and j < n_R
-        if L[i] <= R[j]       // si el elemento en L es menor o igual al de R
-            A[k] = L[i]       // colocar el elemento de L en A
-            i = i + 1         // avanzar en L
-        else
-            A[k] = R[j]       // colocar el elemento de R en A
-            j = j + 1         // avanzar en R
-        k = k + 1             // avanzar en el arreglo original A
+        int i = 0, j = 0, k = p;
 
-    // Copiar los elementos restantes de L, si quedaron sin usar
-    while i < n_L
-        A[k] = L[i]
-        i = i + 1
-        k = k + 1
+        // Combinar los arreglos temporales en A[p..r]
+        while (i < nL && j < nR) {
+            if (L[i] <= R[j]) {
+                A[k] = L[i];
+                i++;
+            } else {
+                A[k] = R[j];
+                j++;
+            }
+            k++;
+        }
 
-    // Copiar los elementos restantes de R, si quedaron sin usar
-    while j < n_R
-        A[k] = R[j]
-        j = j + 1
-        k = k + 1
+        // Copiar elementos restantes de L[]
+        while (i < nL) {
+            A[k] = L[i];
+            i++;
+            k++;
+        }
+
+        // Copiar elementos restantes de R[]
+        while (j < nR) {
+            A[k] = R[j];
+            j++;
+            k++;
+        }
+    }
+
+    // Método para imprimir el arreglo (opcional)
+    public static void printArray(int[] A) {
+        for (int num : A) {
+            System.out.print(num + " ");
+        }
+        System.out.println();
+    }
+
+    // Ejemplo de uso
+    public static void main(String[] args) {
+        int[] A = {1, 4, 5, 2, 3, 6};
+        merge(A, 0, 2, 5); // Combina [1, 4, 5] con [2, 3, 6]
+        System.out.print("Arreglo despues de merge: ");
+        printArray(A);
+    }
+}
 ```
 
 ## ¿Qué hace este algoritmo?
