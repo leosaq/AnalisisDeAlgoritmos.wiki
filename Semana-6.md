@@ -1,12 +1,12 @@
-# 🔁 Estructuras de Control
+# Estructuras de Control
 
 Las **estructuras de control** son bloques fundamentales en la programación que permiten controlar **el flujo de ejecución** de un programa. Gracias a ellas, un algoritmo puede tomar decisiones, repetir instrucciones o ejecutar acciones en secuencia.
 
 ---
 
-## 🧭 Tipos de estructuras de control
+## Tipos de estructuras de control
 
-### 1. 📥 Estructura Secuencial
+### 1. Estructura Secuencial
 
 Es la forma más simple: **las instrucciones se ejecutan una después de la otra**, en el mismo orden en que fueron escritas.
 
@@ -18,7 +18,7 @@ instrucción 3
 
 ---
 
-### 2. 🔀 Estructura Condicional (Selección)
+### 2. Estructura Condicional (Selección)
 
 Permite que el programa **tome decisiones**. Evalúa una condición y, según el resultado, ejecuta una u otra acción.
 
@@ -47,7 +47,7 @@ según (valor)
 
 ---
 
-### 3. 🔁 Estructura Repetitiva (Bucles)
+### 3. Estructura Repetitiva (Bucles)
 
 Permite ejecutar un bloque de código **varias veces** mientras se cumpla una condición o durante un número específico de repeticiones.
 
@@ -72,7 +72,7 @@ para (inicio; condición; incremento) hacer
 
 ---
 
-## 🧠 ¿Por qué son importantes?
+## ¿Por qué son importantes?
 
 - Permiten que los programas **se adapten a diferentes situaciones**.
 - Hacen que los algoritmos sean **más flexibles y potentes**.
@@ -80,7 +80,7 @@ para (inicio; condición; incremento) hacer
 
 ---
 
-## ✅ Ejemplo práctico
+## Ejemplo práctico
 
 ```java
 for (int i = 1; i <= 5; i++) {
@@ -92,7 +92,7 @@ Este bucle imprime cinco veces el mensaje, numerando cada iteración.
 
 ---
 
-## 📌 Conclusión
+## Conclusión
 
 Las estructuras de control son esenciales para crear programas que **no se comporten de forma lineal o fija**, sino que **tomen decisiones y repitan procesos** de manera inteligente según los datos que reciben.
 
