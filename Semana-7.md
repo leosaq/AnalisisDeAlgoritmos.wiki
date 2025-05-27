@@ -46,7 +46,29 @@ Esto indica que divide el problema en 2 partes de tamaño `n/2`, y luego combina
 
 ---
 
-## Taller en Clase
+## Taller 1 en Clase
+
+![image](https://github.com/user-attachments/assets/de815c70-789d-4ad5-a421-c35a269dff9b)
+
+
+## Solución
 
 ![Imagen de WhatsApp 2025-05-23 a las 11 56 53_3b19161f](https://github.com/user-attachments/assets/2d0ff2be-16d3-4b3a-a9a2-1b3d7c13c9c9)
+
+---
+
+## Taller 2
+
+![image](https://github.com/user-attachments/assets/e45ec87c-fc87-460a-b705-a38e1a5dbf01)
+
+## Solución
+![Imagen de WhatsApp 2025-05-26 a las 19 15 55_483b18d2](https://github.com/user-attachments/assets/eb262009-b1c3-45db-bdb8-c0c2e85b06cb)
+
+![Imagen de WhatsApp 2025-05-26 a las 19 16 08_733c8539](https://github.com/user-attachments/assets/ae8c9eac-1f6d-4283-b526-a356097ea843)
+
+![Imagen de WhatsApp 2025-05-26 a las 19 16 21_d1db98c1](https://github.com/user-attachments/assets/bc785099-419e-42d5-b8c3-07d960bf826d)
+
+![Imagen de WhatsApp 2025-05-26 a las 19 16 35_047f416c](https://github.com/user-attachments/assets/f27e50c2-03cb-4581-9205-df81fa2e41b1)
+
+Se analizó el algoritmo de Fibonacci identificando su recurrencia, obteniendo su ecuación general mediante el método de ecuaciones características, y demostrando su validez por inducción matemática. Este análisis permite comprender el crecimiento del algoritmo y su comportamiento computacional.
 
