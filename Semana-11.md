@@ -61,7 +61,96 @@ Otro algoritmo basado en **divide y vencerás**, pero con enfoque diferente:
 
 ![Imagen de WhatsApp 2025-07-15 a las 00 19 03_f12f2021](https://github.com/user-attachments/assets/d0395a2c-78ca-4898-b0f5-f066380f1e7a)
 ---
+# Taller Codificacion del Algoritmo
 
+
+```java
+public class MergeSortDemo {
+
+    // Función principal Merge Sort
+    public static void mergeSort(int[] A, int p, int r) {
+        if (p >= r) return;
+
+        int q = (p + r) / 2;          // Punto medio
+        mergeSort(A, p, q);           // Ordenar la mitad izquierda
+        mergeSort(A, q + 1, r);       // Ordenar la mitad derecha
+        merge(A, p, q, r);            // Fusionar ambas mitades
+    }
+
+    // Función auxiliar MERGE
+    public static void merge(int[] A, int p, int q, int r) {
+        int nL = q - p + 1;
+        int nR = r - q;
+
+        int[] L = new int[nL];
+        int[] R = new int[nR];
+
+        // Copiar A[p..q] en L[]
+        for (int i = 0; i < nL; i++) {
+            L[i] = A[p + i];
+        }
+
+        // Copiar A[q+1..r] en R[]
+        for (int j = 0; j < nR; j++) {
+            R[j] = A[q + 1 + j];
+        }
+
+        int i = 0, j = 0, k = p;
+
+        // Fusionar los arreglos L y R en A[p..r]
+        while (i < nL && j < nR) {
+            if (L[i] <= R[j]) {
+                A[k] = L[i];
+                i++;
+            } else {
+                A[k] = R[j];
+                j++;
+            }
+            k++;
+        }
+
+        // Copiar lo que quede de L[]
+        while (i < nL) {
+            A[k] = L[i];
+            i++;
+            k++;
+        }
+
+        // Copiar lo que quede de R[]
+        while (j < nR) {
+            A[k] = R[j];
+            j++;
+            k++;
+        }
+    }
+
+    // Método principal para probar el algoritmo
+    public static void main(String[] args) {
+        int[] arreglo = {12, 3, 7, 9, 14, 6, 11, 2};
+
+        System.out.println("Arreglo original:");
+        imprimir(arreglo);
+
+        mergeSort(arreglo, 0, arreglo.length - 1);
+
+        System.out.println("Arreglo ordenado:");
+        imprimir(arreglo);
+    }
+
+    // Función auxiliar para imprimir arreglos
+    public static void imprimir(int[] arreglo) {
+        for (int num : arreglo) {
+            System.out.print(num + " ");
+        }
+        System.out.println();
+    }
+}
+```
+## Resultado obtenido en Java 
+<img width="416" height="742" alt="image" src="https://github.com/user-attachments/assets/bd5272a0-91d3-4789-917e-10664e47afab" />
+
+
+---
 # Taller ordenar por QuickSort
 ![Imagen de WhatsApp 2025-07-15 a las 00 24 15_eff3aeb9](https://github.com/user-attachments/assets/c95e3edb-d030-4130-818e-275cdc3e1f9b)
 
