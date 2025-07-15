@@ -54,9 +54,15 @@ Otro algoritmo basado en **divide y vencerás**, pero con enfoque diferente:
 
 ---
 
-## Taller ordenar por el Algoritmo de Merge-Sort y Merge
+# Taller ordenar por el Algoritmo de Merge-Sort y Merge
 ![Imagen de WhatsApp 2025-07-15 a las 00 19 02_6a2e99f4](https://github.com/user-attachments/assets/edc4859e-0986-47b0-8d03-a05468621f3e)
 
 ![Imagen de WhatsApp 2025-07-15 a las 00 19 03_7da6de30](https://github.com/user-attachments/assets/d638ee20-bbe9-4be7-918f-68e14ba1be3b)
 
 ![Imagen de WhatsApp 2025-07-15 a las 00 19 03_f12f2021](https://github.com/user-attachments/assets/d0395a2c-78ca-4898-b0f5-f066380f1e7a)
+---
+
+# Taller ordenar por QuickSort
+![Imagen de WhatsApp 2025-07-15 a las 00 24 15_eff3aeb9](https://github.com/user-attachments/assets/c95e3edb-d030-4130-818e-275cdc3e1f9b)
+
+![Imagen de WhatsApp 2025-07-15 a las 00 24 15_b841b0ca](https://github.com/user-attachments/assets/299ed21a-286a-4243-bda7-b088f103662f)
