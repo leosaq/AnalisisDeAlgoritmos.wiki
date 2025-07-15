@@ -107,3 +107,21 @@ public class GeneradorCongruencial {
 ```
 ## Resultado
 <img width="684" height="711" alt="image" src="https://github.com/user-attachments/assets/d91656d3-0dd1-464b-9095-655d72a43fd4" />
+
+---
+
+# Taller:
+<img width="1085" height="741" alt="image" src="https://github.com/user-attachments/assets/39ab563f-f911-4d9c-b0e5-adda35a1b028" />
+
+## Resultado Obtenido 
+<img width="639" height="697" alt="image" src="https://github.com/user-attachments/assets/93ceeca6-b525-454d-95ee-e52ee03f82d4" />
+
+## Análisis de la distribución
+
+### ¿La distribución es aproximadamente uniforme?
+
+Sí. Aunque no es exacta, los valores generados se reparten de forma bastante pareja entre los intervalos. Eso es lo esperado si el generador está bien configurado.
+
+### ¿Qué efecto tiene cambiar la semilla?
+
+Al cambiar la semilla se genera una secuencia distinta. Aun así, la distribución debería seguir siendo uniforme si los parámetros del generador son correctos.
