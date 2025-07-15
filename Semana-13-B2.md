@@ -63,3 +63,47 @@ Este tipo de generadores se utilizan para:
 - Pruebas estadísticas
 - Algoritmos que usan decisiones aleatorias
 
+---
+# Taller:
+<img width="1381" height="757" alt="image" src="https://github.com/user-attachments/assets/fb3121a3-809f-42c0-bc22-166a7f2ac5d4" />
+
+### Codigo en Java 
+
+
+```java
+public class GeneradorCongruencial {
+
+    // Parámetros del generador
+    private static final long a = 1664525L;
+    private static final long c = 1013904223L;
+    private static final long m = (long) Math.pow(2, 32);
+
+    // Método para generar una secuencia de números pseudoaleatorios normalizados
+    public static double[] generarSecuencia(long semilla, int cantidad) {
+        double[] secuencia = new double[cantidad];
+        long x = semilla;
+
+        for (int i = 0; i < cantidad; i++) {
+            x = (a * x + c) % m; // fórmula MCL
+            secuencia[i] = (double) x / m; // normalizado a [0,1)
+        }
+
+        return secuencia;
+    }
+
+    public static void main(String[] args) {
+        long semilla = 123456789L; // puedes cambiar esta semilla
+        int cantidad = 100;
+
+        double[] numeros = generarSecuencia(semilla, cantidad);
+
+        // Mostrar los primeros 10 números generados
+        System.out.println("Primeros 10 números generados (normalizados en [0,1)):");
+        for (int i = 0; i < 10; i++) {
+            System.out.println((i + 1) + ": " + numeros[i]);
+        }
+    }
+}
+```
+## Resultado
+<img width="684" height="711" alt="image" src="https://github.com/user-attachments/assets/d91656d3-0dd1-464b-9095-655d72a43fd4" />
