@@ -1,1 +1,0 @@
-Apuntes del Segundo Bimestre
