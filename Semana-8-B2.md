@@ -170,3 +170,147 @@ El algoritmo de **Kruskal** se usa para encontrar el **árbol de expansión mín
 ---
 # Dado el siguiente grafo, obtenga el árbol de recubrimiento mínimo aplicando el algoritmo de Prim.
 ![Imagen de WhatsApp 2025-07-14 a las 23 54 26_9a51d2b9](https://github.com/user-attachments/assets/3bbaa9a5-b665-40f6-bfc1-4a698b441c43)
+---
+# Taller: Aplicación encontrar el árbol de recubrimiennto mínimo a partir de un grafo no dirigido
+
+```java
+import java.util.Random;
+import java.util.Scanner;
+
+public class ArbolMinimoKruskalAleatorio {
+
+    static int[][] grafo;
+    static int[] padre;
+
+    public static int encontrarPadre(int nodo) {
+        if (padre[nodo] == nodo)
+            return nodo;
+        else
+            return padre[nodo] = encontrarPadre(padre[nodo]);
+    }
+
+    public static void unir(int u, int v) {
+        int padreU = encontrarPadre(u);
+        int padreV = encontrarPadre(v);
+        padre[padreV] = padreU;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Random rand = new Random();
+
+        System.out.println("ARBOL DE RECUBRIMIENTO MINIMO (KRUSKAL - GRAFO ALEATORIO)");
+
+        System.out.print("Ingrese numero de nodos: ");
+        int nodos = sc.nextInt();
+
+        // Máximo de aristas posibles en grafo no dirigido simple: n*(n-1)/2
+        int maxAristas = nodos * (nodos - 1) / 2;
+        System.out.print("Cuantas aristas aleatorias generar? (max " + maxAristas + "): ");
+        int aristas = sc.nextInt();
+        while (aristas > maxAristas || aristas < nodos - 1) {
+            System.out.print("Debe estar entre " + (nodos - 1) + " y " + maxAristas + ": ");
+            aristas = sc.nextInt();
+        }
+
+        grafo = new int[aristas][3];
+        padre = new int[nodos];
+
+        // Inicializar padres
+        for (int i = 0; i < nodos; i++) {
+            padre[i] = i;
+        }
+
+        // Generar aristas aleatorias únicas
+        boolean[][] existe = new boolean[nodos][nodos];
+        int generadas = 0;
+
+        while (generadas < aristas) {
+            int u = rand.nextInt(nodos);
+            int v = rand.nextInt(nodos);
+            int peso = rand.nextInt(10) + 1; // peso entre 1 y 10
+
+            if (u != v && !existe[u][v] && !existe[v][u]) {
+                grafo[generadas][0] = u;
+                grafo[generadas][1] = v;
+                grafo[generadas][2] = peso;
+                existe[u][v] = true;
+                existe[v][u] = true;
+                generadas++;
+            }
+        }
+
+        // Mostrar aristas generadas
+        System.out.println("\n Aristas generadas aleatoriamente:");
+        for (int i = 0; i < aristas; i++) {
+            System.out.println((i + 1) + ". (" + grafo[i][0] + " - " + grafo[i][1] + ") peso: " + grafo[i][2]);
+        }
+
+        // Ordenar por peso (burbuja)
+        for (int i = 0; i < aristas - 1; i++) {
+            for (int j = 0; j < aristas - i - 1; j++) {
+                if (grafo[j][2] > grafo[j + 1][2]) {
+                    int[] temp = grafo[j];
+                    grafo[j] = grafo[j + 1];
+                    grafo[j + 1] = temp;
+                }
+            }
+        }
+
+        // Algoritmo de Kruskal
+        System.out.println("\n Proceso paso a paso del algoritmo de Kruskal:");
+        int total = 0;
+        for (int i = 0; i < aristas; i++) {
+            int u = grafo[i][0];
+            int v = grafo[i][1];
+            int peso = grafo[i][2];
+
+            System.out.print("Evaluando arista (" + u + " - " + v + ") peso " + peso + ": ");
+            if (encontrarPadre(u) != encontrarPadre(v)) {
+                unir(u, v);
+                total += peso;
+                System.out.println(" Anadida");
+            } else {
+                System.out.println(" Ciclo - descartada");
+            }
+        }
+
+        System.out.println("\n Peso total del Arbol de Recubrimiento Minimo: " + total);
+        sc.close();
+    }
+}
+
+```
+
+## ¿Qué hace este código?
+
+- Pide al usuario el número de **nodos** y **aristas**.
+- Genera un grafo aleatorio (sin aristas repetidas ni bucles).
+- Ordena las aristas por peso.
+- Aplica el **algoritmo de Kruskal** paso a paso:
+  - Verifica si la arista conecta componentes distintos.
+  - Evita formar ciclos.
+  - Suma el peso al total.
+- Imprime el proceso en consola como una **simulación de escritorio**.
+
+---
+
+## Estructura del código
+
+### `main()`
+- Solicita datos al usuario.
+- Genera el grafo aleatoriamente.
+- Llama al algoritmo de Kruskal.
+
+### `encontrarPadre(int nodo)`
+- Usa búsqueda de conjunto para saber si dos nodos están conectados.
+- Implementa **compresión de caminos** para optimizar.
+
+### `unir(int u, int v)`
+- Une dos componentes disjuntos.
+
+---
+
+## Ejemplo de salida
+<img width="613" height="682" alt="image" src="https://github.com/user-attachments/assets/981c3009-462a-448d-b0e0-b4991e4c4bed" />
+
